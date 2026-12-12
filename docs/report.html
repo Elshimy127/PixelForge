@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PixelForge — Course Project Report</title>
+<style>
+  @page {
+    size: A4;
+    margin: 12mm 14mm 12mm 14mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    color: #1e2430;
+    line-height: 1.5;
+    font-size: 10.2pt;
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+  }
+  a {
+    color: #1d4ed8;
+    text-decoration: none;
+  }
+  .cover {
+    border: 1px solid #cbd5e1;
+    border-top: 6px solid #1d4ed8;
+    border-radius: 8px;
+    padding: 22px 24px;
+    margin-bottom: 18px;
+    background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+  }
+  .badge {
+    display: inline-block;
+    background: #1d4ed8;
+    color: #ffffff;
+    font-size: 8.2pt;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .cover h1 {
+    margin: 0 0 6px 0;
+    font-size: 22pt;
+    color: #0f172a;
+    letter-spacing: -0.02em;
+  }
+  .cover .subtitle {
+    margin: 0 0 16px 0;
+    font-size: 11pt;
+    color: #475569;
+  }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px 18px;
+    border-top: 1px solid #cbd5e1;
+    padding-top: 12px;
+    font-size: 9.5pt;
+  }
+  .meta-label {
+    color: #64748b;
+    font-weight: 600;
+    display: inline-block;
+    min-width: 112px;
+  }
+  h2 {
+    font-size: 13pt;
+    color: #0f172a;
+    border-bottom: 2px solid #1d4ed8;
+    padding-bottom: 3px;
+    margin: 14px 0 8px 0;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 10.8pt;
+    color: #1e3a8a;
+    margin: 12px 0 5px 0;
+    page-break-after: avoid;
+  }
+  p {
+    margin: 0 0 8px 0;
+    text-align: justify;
+  }
+  ul {
+    margin: 4px 0 10px 0;
+    padding-left: 20px;
+  }
+  li {
+    margin-bottom: 4px;
+  }
+  code {
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 9pt;
+    background: #f1f5f9;
+    color: #0f172a;
+    padding: 1px 4px;
+    border-radius: 3px;
+  }
+  pre {
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 8.2pt;
+    line-height: 1.35;
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 8px 11px;
+    border-radius: 6px;
+    overflow-x: hidden;
+    white-space: pre-wrap;
+    margin: 4px 0 8px 0;
+    break-inside: avoid;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 6px 0 10px 0;
+    font-size: 9.1pt;
+    break-inside: avoid;
+  }
+  th, td {
+    border: 1px solid #cbd5e1;
+    padding: 6px 8px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: #f1f5f9;
+    color: #0f172a;
+    font-weight: 700;
+  }
+  tr:nth-child(even) td {
+    background: #fafafa;
+  }
+  .callout {
+    background: #f8fafc;
+    border-left: 4px solid #0284c7;
+    padding: 9px 12px;
+    margin: 8px 0 12px 0;
+    border-radius: 0 6px 6px 0;
+    break-inside: avoid;
+  }
+  .diagram-card {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px;
+    background: #ffffff;
+    margin: 8px 0 14px 0;
+    break-inside: avoid;
+  }
+  .diagram-caption {
+    font-size: 8.8pt;
+    color: #475569;
+    text-align: center;
+    margin-top: 6px;
+    font-style: italic;
+  }
+  .page-break {
+    page-break-before: always;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    break-inside: avoid;
+  }
+  .mini-card {
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 9px 11px;
+    background: #f8fafc;
+  }
+  .mini-card h4 {
+    margin: 0 0 5px 0;
+    font-size: 9.8pt;
+    color: #1d4ed8;
+  }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="badge">Software Design Patterns — Course Project Report</div>
+  <h1>PixelForge: Non-Destructive Photo &amp; Filter Studio</h1>
+  <p class="subtitle">Native C++17 Desktop Application with Dear ImGui &amp; DirectX 11 Applying Decorator, Factory, Strategy, and Observer Patterns</p>
+  <div class="meta-grid">
+    <div><span class="meta-label">Submitted To:</span> Eng. Rahma</div>
+    <div><span class="meta-label">Student / Author:</span> Elshimy127</div>
+    <div><span class="meta-label">Language &amp; UI:</span> C++17, Dear ImGui v1.91.8, DirectX 11</div>
+    <div><span class="meta-label">Patterns Used:</span> Decorator, Factory, Strategy, Observer</div>
+    <div style="grid-column: 1 / -1;">
+      <span class="meta-label">GitHub Repository:</span>
+      <a href="https://github.com/Elshimy127/PixelForge">https://github.com/Elshimy127/PixelForge</a>
+    </div>
+  </div>
+</div>
+
+<h2>1. Problem Description</h2>
+<p>
+  Digital photo editors must apply multiple visual adjustments (color grading, blur, vignette, borders, watermarks), post-processing enhancements, and file exports without permanently overwriting the original image. When implemented naively with hardcoded conditionals or rigid inheritance hierarchies, image editors suffer from three major software engineering problems:
+</p>
+<ul>
+  <li><strong>Combinatorial Class Explosion:</strong> Supporting 10 filters in arbitrary combinations and orders (e.g., <code>Brightness -&gt; Invert</code> produces a different result from <code>Invert -&gt; Brightness</code>) is impossible with static subclasses.</li>
+  <li><strong>Tight Coupling Between Image Math and UI Rendering:</strong> Mixing pixel manipulation directly into Win32/DirectX GUI code makes the core domain untestable, hard to maintain, and prone to regressions whenever a new panel (such as a histogram or event log) is added.</li>
+  <li><strong>Rigid Algorithm &amp; Export Branching:</strong> Hardcoding enhancement filters and export formats inside large <code>if/else</code> or <code>switch</code> blocks violates the Open/Closed Principle every time a new algorithm or file format is introduced.</li>
+</ul>
+
+<h2>2. Application Overview</h2>
+<p>
+  <strong>PixelForge</strong> is a native Windows C++17 desktop studio built with <strong>Dear ImGui</strong> and <strong>DirectX 11</strong> that solves non-destructive image editing cleanly. Users can load images from disk (<code>.png</code>, <code>.jpg</code>, <code>.bmp</code>) or choose from three built-in procedural studio scenes (<em>Sunset Landscape</em>, <em>Studio Color Chart</em>, and <em>Neon City Grid</em>) and manipulate them interactively in real time.
+</p>
+<ul>
+  <li><strong>Non-Destructive Filter Stack:</strong> Stack up to 10 live filters (<code>Grayscale</code>, <code>Sepia</code>, <code>Brightness</code>, <code>Contrast</code>, <code>Invert</code>, <code>BoxBlur</code>, <code>Vignette</code>, <code>Pixelate</code>, <code>FrameBorder</code>, <code>Watermark</code>), toggle any layer on/off, adjust sliders, reorder layers (<code>^</code>/<code>v</code>), or apply one-click presets (<em>Vintage Film</em>, <em>Noir Cinema</em>, <em>Retro Arcade</em>, <em>Gallery Print</em>).</li>
+  <li><strong>Live Comparison Modes:</strong> Inspect edits using <em>Processed</em>, interactive draggable <em>Split Wipe</em>, or <em>Side-by-Side</em> views.</li>
+  <li><strong>Post-Processing &amp; Multi-Format Export:</strong> Switch enhancement algorithms (<code>None</code>, <code>Auto-Levels</code>, <code>Sharpen 3x3</code>, <code>Sobel Edge Detection</code>) and export to <code>PNG</code>, <code>BMP</code>, <code>PPM</code>, or <code>ASCII Art (.txt)</code> with live ASCII preview.</li>
+  <li><strong>Real-Time Analytics &amp; Pattern Inspector:</strong> View a live 256-bin layered RGB/Luminance histogram, a timestamped Event Log, and an in-app <em>Pattern Inspector</em> modal showing active runtime objects.</li>
+</ul>
+
+<h2>3. Selected Design Patterns</h2>
+<p>
+  Four GoF design patterns were chosen because each directly eliminates a concrete architectural bottleneck in PixelForge. <strong>Singleton was intentionally omitted</strong> because global mutable state was unnecessary—<code>ImageDocument</code> is passed cleanly by reference, ensuring no pattern is forced.
+</p>
+<table>
+  <thead>
+    <tr>
+      <th style="width: 15%;">Pattern</th>
+      <th style="width: 20%;">Category</th>
+      <th style="width: 65%;">Role in PixelForge</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Decorator</strong></td>
+      <td>Structural</td>
+      <td>Dynamically wraps an <code>IImageSource</code> with ordered, toggleable <code>ImageFilterDecorator</code> layers that transform pixel buffers non-destructively.</td>
+    </tr>
+    <tr>
+      <td><strong>Factory</strong></td>
+      <td>Creational</td>
+      <td>Centralizes instantiation of filter decorators (<code>FilterFactory</code>), presets, and strategy objects (<code>StrategyFactory</code>) from enums and metadata.</td>
+    </tr>
+    <tr>
+      <td><strong>Strategy</strong></td>
+      <td>Behavioral</td>
+      <td>Encapsulates interchangeable post-processing algorithms (<code>IEnhancementStrategy</code>) and output serializers (<code>IExportStrategy</code>) behind clean interfaces.</td>
+    </tr>
+    <tr>
+      <td><strong>Observer</strong></td>
+      <td>Behavioral</td>
+      <td>Decouples the core <code>ImageDocument</code> subject from DirectX 11 GPU textures, RGB histogram computation, and UI activity logging.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>4. Design Problem Solved by Each Pattern</h2>
+<div class="two-col">
+  <div class="mini-card">
+    <h4>1. Decorator — Solving Filter Composition</h4>
+    <p><strong>Without Pattern:</strong> Subclassing every combination (<code>SepiaVignetteImage</code>, <code>BlurContrastBorderImage</code>) yields exponential classes and cannot reorder layers at runtime.</p>
+    <p><strong>With Pattern:</strong> Every filter wraps any <code>IImageSource</code> via composition, enabling unlimited stacking, reordering, and instant layer bypass.</p>
+  </div>
+  <div class="mini-card">
+    <h4>2. Factory — Decoupling Object Creation</h4>
+    <p><strong>Without Pattern:</strong> <code>StudioApp</code> and <code>ImageDocument</code> would directly include every concrete filter/strategy header and duplicate parameter limits.</p>
+    <p><strong>With Pattern:</strong> <code>FilterFactory</code> exposes a single metadata catalog and constructs decorators and multi-layer presets uniformly.</p>
+  </div>
+  <div class="mini-card">
+    <h4>3. Strategy — Eliminating Algorithm Branching</h4>
+    <p><strong>Without Pattern:</strong> Large <code>switch</code> statements inside document rendering and export functions mix GDI+, BMP binary headers, PPM, and ASCII logic.</p>
+    <p><strong>With Pattern:</strong> Each enhancement and exporter lives in its own focused class and swaps cleanly at runtime.</p>
+  </div>
+  <div class="mini-card">
+    <h4>4. Observer — Decoupling Domain &amp; UI</h4>
+    <p><strong>Without Pattern:</strong> <code>ImageDocument</code> would hold DirectX 11 pointers and histogram arrays, making headless unit testing impossible.</p>
+    <p><strong>With Pattern:</strong> <code>ImageDocument</code> broadcasts a <code>DocumentEvent</code> to <code>IDocumentObserver</code>s without knowing what UI panels exist.</p>
+  </div>
+</div>
+
+<h2>5. Pattern Components and Roles</h2>
+<table>
+  <thead>
+    <tr>
+      <th style="width: 15%;">Pattern</th>
+      <th style="width: 28%;">Component / Class</th>
+      <th style="width: 57%;">Responsibility</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td rowspan="4"><strong>Decorator</strong></td>
+      <td><code>IImageSource</code></td>
+      <td>Abstract Component defining <code>render()</code> and <code>describe()</code>.</td>
+    </tr>
+    <tr>
+      <td><code>BaseImageSource</code></td>
+      <td>Concrete Component storing the unmodified original <code>ImageBuffer</code>.</td>
+    </tr>
+    <tr>
+      <td><code>ImageFilterDecorator</code></td>
+      <td>Abstract Decorator holding <code>std::shared_ptr&lt;IImageSource&gt;</code>, parameter value, and enable flag.</td>
+    </tr>
+    <tr>
+      <td><code>GrayscaleDecorator</code>, <code>SepiaDecorator</code>, <code>BrightnessDecorator</code>, <code>ContrastDecorator</code>, <code>InvertDecorator</code>, <code>BoxBlurDecorator</code>, <code>VignetteDecorator</code>, <code>PixelateDecorator</code>, <code>FrameBorderDecorator</code>, <code>WatermarkDecorator</code></td>
+      <td>10 Concrete Decorators applying pixel-level Color, Spatial, and Overlay transformations via <code>applyEffect(ImageBuffer&amp;)</code>.</td>
+    </tr>
+    <tr>
+      <td rowspan="2"><strong>Factory</strong></td>
+      <td><code>FilterFactory</code></td>
+      <td>Creates <code>ImageFilterDecorator</code> instances by <code>FilterType</code>, supplies <code>FilterMetadata</code> catalog, and builds presets.</td>
+    </tr>
+    <tr>
+      <td><code>StrategyFactory</code></td>
+      <td>Instantiates <code>IEnhancementStrategy</code> (<code>EnhancementType</code>) and <code>IExportStrategy</code> (<code>ExportFormat</code>).</td>
+    </tr>
+    <tr>
+      <td rowspan="4"><strong>Strategy</strong></td>
+      <td><code>IEnhancementStrategy</code></td>
+      <td>Abstract Strategy interface for full-frame post-processing via <code>apply(ImageBuffer&amp;)</code>.</td>
+    </tr>
+    <tr>
+      <td><code>NoneEnhancementStrategy</code>, <code>AutoLevelsStrategy</code>, <code>SharpenStrategy</code>, <code>SobelEdgeStrategy</code></td>
+      <td>Concrete enhancement algorithms (passthrough, 1st–99th percentile stretch, 3&times;3 Laplacian kernel, 2D Sobel gradient).</td>
+    </tr>
+    <tr>
+      <td><code>IExportStrategy</code></td>
+      <td>Abstract Strategy interface for file serialization, extension lookup, and size estimation.</td>
+    </tr>
+    <tr>
+      <td><code>PngExportStrategy</code>, <code>BmpExportStrategy</code>, <code>PpmExportStrategy</code>, <code>AsciiArtExportStrategy</code></td>
+      <td>Concrete exporters writing GDI+ PNG, 24-bit BMP, binary P6 PPM, and 96-column ASCII art text files.</td>
+    </tr>
+    <tr>
+      <td rowspan="3"><strong>Observer</strong></td>
+      <td><code>ImageDocument</code></td>
+      <td>Concrete Subject owning the active pipeline, strategies, and observer list; emits <code>DocumentEvent</code> on every mutation.</td>
+    </tr>
+    <tr>
+      <td><code>IDocumentObserver</code></td>
+      <td>Abstract Observer interface declaring <code>onDocumentChanged(const DocumentEvent&amp;)</code>.</td>
+    </tr>
+    <tr>
+      <td><code>CanvasTextureObserver</code>, <code>HistogramObserver</code>, <code>ActivityLogObserver</code></td>
+      <td>Concrete Observers updating DirectX 11 GPU textures, 256-bin RGB/Luma histograms, and timestamped UI logs.</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="page-break"></div>
+
+<h2>6. UML Class Diagram</h2>
+<p>
+  The diagram below illustrates the full static architecture of PixelForge across all four patterns, showing inheritance (hollow triangle), composition/aggregation (filled/hollow diamond), and factory creation dependencies (dashed arrow).
+</p>
+
+<div class="diagram-card">
+  <svg viewBox="0 0 980 650" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family: 'Segoe UI', Arial, sans-serif;">
+    <defs>
+      <marker id="inherit" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+        <path d="M 1 1 L 11 6 L 1 11 Z" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+      </marker>
+      <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M 0 1 L 9 5 L 0 9 z" fill="#334155"/>
+      </marker>
+      <marker id="diamond-open" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="12" markerHeight="9" orient="auto">
+        <path d="M 1 5 L 7 1 L 13 5 L 7 9 Z" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+      </marker>
+      <marker id="diamond-fill" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="12" markerHeight="9" orient="auto">
+        <path d="M 1 5 L 7 1 L 13 5 L 7 9 Z" fill="#1e293b"/>
+      </marker>
+    </defs>
+
+    <!-- Background zone boxes -->
+    <rect x="10" y="10" width="335" height="365" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+    <text x="22" y="30" font-size="12" font-weight="700" fill="#1d4ed8">DECORATOR PATTERN</text>
+
+    <rect x="360" y="10" width="270" height="310" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>
+    <text x="372" y="30" font-size="12" font-weight="700" fill="#15803d">OBSERVER PATTERN (Subject)</text>
+
+    <rect x="645" y="10" width="325" height="310" rx="8" fill="#fefce8" stroke="#fde047" stroke-width="1.2"/>
+    <text x="657" y="30" font-size="12" font-weight="700" fill="#a16207">OBSERVER PATTERN (Observers)</text>
+
+    <rect x="10" y="390" width="335" height="250" rx="8" fill="#faf5ff" stroke="#d8b4fe" stroke-width="1.2"/>
+    <text x="22" y="410" font-size="12" font-weight="700" fill="#7e22ce">FACTORY PATTERN</text>
+
+    <rect x="360" y="335" width="610" height="305" rx="8" fill="#fff1f2" stroke="#fda4af" stroke-width="1.2"/>
+    <text x="372" y="355" font-size="12" font-weight="700" fill="#be123c">STRATEGY PATTERN</text>
+
+    <!-- IImageSource -->
+    <rect x="70" y="45" width="215" height="72" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+    <line x1="70" y1="73" x2="285" y2="73" stroke="#cbd5e1"/>
+    <text x="177" y="59" text-anchor="middle" font-size="9.5" fill="#475569">&lt;&lt;interface&gt;&gt;</text>
+    <text x="177" y="70" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">IImageSource</text>
+    <text x="78" y="90" font-size="10" fill="#1e293b">+ render() : ImageBuffer</text>
+    <text x="78" y="106" font-size="10" fill="#1e293b">+ describe() : string</text>
+
+    <!-- BaseImageSource -->
+    <rect x="20" y="160" width="135" height="68" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+    <line x1="20" y1="183" x2="155" y2="183" stroke="#cbd5e1"/>
+    <text x="87" y="176" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">BaseImageSource</text>
+    <text x="27" y="198" font-size="9.5" fill="#334155">- baseImage_ : ImageBuffer</text>
+    <text x="27" y="214" font-size="9.5" fill="#1e293b">+ render() : ImageBuffer</text>
+
+    <!-- ImageFilterDecorator -->
+    <rect x="166" y="155" width="174" height="90" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+    <line x1="166" y1="183" x2="340" y2="183" stroke="#cbd5e1"/>
+    <text x="253" y="168" text-anchor="middle" font-size="9" fill="#475569">&lt;&lt;abstract&gt;&gt;</text>
+    <text x="253" y="179" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">ImageFilterDecorator</text>
+    <text x="172" y="198" font-size="8.6" fill="#334155">- wrapped_ : shared_ptr&lt;IImageSource&gt;</text>
+    <text x="172" y="213" font-size="9" fill="#334155">- param_ : float, enabled_ : bool</text>
+    <text x="172" y="229" font-size="9" fill="#1e293b"># applyEffect(ImageBuffer&amp;) : void</text>
+
+    <!-- Concrete Filters -->
+    <rect x="166" y="280" width="174" height="78" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+    <line x1="166" y1="303" x2="340" y2="303" stroke="#cbd5e1"/>
+    <text x="253" y="296" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Concrete Filter Decorators</text>
+    <text x="173" y="319" font-size="8.8" fill="#334155">Grayscale, Sepia, Brightness,</text>
+    <text x="173" y="333" font-size="8.8" fill="#334155">Contrast, Invert, BoxBlur, Vignette,</text>
+    <text x="173" y="347" font-size="8.8" fill="#334155">Pixelate, FrameBorder, Watermark</text>
+
+    <!-- Decorator Lines -->
+    <line x1="87" y1="160" x2="135" y2="118" stroke="#1e293b" stroke-width="1.3" marker-end="url(#inherit)"/>
+    <line x1="245" y1="155" x2="215" y2="118" stroke="#1e293b" stroke-width="1.3" marker-end="url(#inherit)"/>
+    <path d="M 340 190 L 351 190 L 351 80 L 287 80" fill="none" stroke="#1e293b" stroke-width="1.2" marker-start="url(#diamond-open)" marker-end="url(#arrow)"/>
+    <line x1="253" y1="280" x2="253" y2="246" stroke="#1e293b" stroke-width="1.3" marker-end="url(#inherit)"/>
+
+    <!-- ImageDocument -->
+    <rect x="378" y="55" width="235" height="215" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+    <line x1="378" y1="80" x2="613" y2="80" stroke="#cbd5e1"/>
+    <text x="495" y="72" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">ImageDocument</text>
+    <text x="386" y="96" font-size="9.3" fill="#334155">- baseSource_ : BaseImageSource</text>
+    <text x="386" y="110" font-size="9.3" fill="#334155">- pipelineHead_ : IImageSource</text>
+    <text x="386" y="124" font-size="9.3" fill="#334155">- enhancementStrategy_ : IEnhancement</text>
+    <text x="386" y="138" font-size="9.3" fill="#334155">- exportStrategy_ : IExportStrategy</text>
+    <text x="386" y="152" font-size="9.3" fill="#334155">- observers_ : vector&lt;IDocumentObserver*&gt;</text>
+    <line x1="378" y1="162" x2="613" y2="162" stroke="#cbd5e1"/>
+    <text x="386" y="178" font-size="9.3" fill="#1e293b">+ attachObserver(IDocumentObserver*)</text>
+    <text x="386" y="193" font-size="9.3" fill="#1e293b">+ addFilter() / removeFilter() / moveUp()</text>
+    <text x="386" y="208" font-size="9.3" fill="#1e293b">+ applyPreset(name)</text>
+    <text x="386" y="223" font-size="9.3" fill="#1e293b">+ setEnhancementStrategy(...)</text>
+    <text x="386" y="238" font-size="9.3" fill="#1e293b">+ setExportStrategy(...)</text>
+    <text x="386" y="253" font-size="9.3" fill="#1e293b">- notifyObservers(DocumentEventType)</text>
+
+    <!-- Link ImageDocument -> IImageSource -->
+    <line x1="378" y1="88" x2="287" y2="88" stroke="#1e293b" stroke-width="1.3" marker-start="url(#diamond-fill)" marker-end="url(#arrow)"/>
+
+    <!-- IDocumentObserver -->
+    <rect x="690" y="45" width="235" height="64" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+    <line x1="690" y1="73" x2="925" y2="73" stroke="#cbd5e1"/>
+    <text x="807" y="58" text-anchor="middle" font-size="9.5" fill="#475569">&lt;&lt;interface&gt;&gt;</text>
+    <text x="807" y="69" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">IDocumentObserver</text>
+    <text x="698" y="94" font-size="9.8" fill="#1e293b">+ onDocumentChanged(DocumentEvent&amp;)</text>
+
+    <!-- Link ImageDocument -> IDocumentObserver -->
+    <line x1="613" y1="82" x2="688" y2="82" stroke="#1e293b" stroke-width="1.3" marker-start="url(#diamond-open)" marker-end="url(#arrow)"/>
+
+    <!-- 3 Concrete Observers -->
+    <rect x="660" y="155" width="142" height="65" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+    <line x1="660" y1="178" x2="802" y2="178" stroke="#cbd5e1"/>
+    <text x="731" y="171" text-anchor="middle" font-size="9.6" font-weight="700" fill="#0f172a">CanvasTextureObserver</text>
+    <text x="666" y="194" font-size="8.8" fill="#334155">Uploads DX11 Textures</text>
+    <text x="666" y="209" font-size="8.8" fill="#334155">+ originalSRV() / procSRV()</text>
+
+    <rect x="815" y="155" width="142" height="65" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+    <line x1="815" y1="178" x2="957" y2="178" stroke="#cbd5e1"/>
+    <text x="886" y="171" text-anchor="middle" font-size="9.6" font-weight="700" fill="#0f172a">HistogramObserver</text>
+    <text x="821" y="194" font-size="8.8" fill="#334155">Computes 256-bin RGB</text>
+    <text x="821" y="209" font-size="8.8" fill="#334155">&amp; Luminance statistics</text>
+
+    <rect x="730" y="242" width="160" height="62" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+    <line x1="730" y1="265" x2="890" y2="265" stroke="#cbd5e1"/>
+    <text x="810" y="258" text-anchor="middle" font-size="9.6" font-weight="700" fill="#0f172a">ActivityLogObserver</text>
+    <text x="738" y="281" font-size="8.8" fill="#334155">Records timestamped</text>
+    <text x="738" y="295" font-size="8.8" fill="#334155">DocumentEvent history</text>
+
+    <line x1="731" y1="155" x2="775" y2="110" stroke="#1e293b" stroke-width="1.2" marker-end="url(#inherit)"/>
+    <line x1="886" y1="155" x2="840" y2="110" stroke="#1e293b" stroke-width="1.2" marker-end="url(#inherit)"/>
+    <line x1="810" y1="242" x2="810" y2="110" stroke="#1e293b" stroke-width="1.2" marker-end="url(#inherit)"/>
+
+    <!-- Factory Classes -->
+    <rect x="24" y="425" width="306" height="92" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+    <line x1="24" y1="448" x2="330" y2="448" stroke="#cbd5e1"/>
+    <text x="177" y="441" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">FilterFactory</text>
+    <text x="32" y="465" font-size="9.2" fill="#1e293b">+ createFilter(FilterType, source, param)</text>
+    <text x="32" y="480" font-size="9.2" fill="#1e293b">+ getCatalog() : vector&lt;FilterMetadata&gt;</text>
+    <text x="32" y="495" font-size="9.2" fill="#1e293b">+ getPresetNames() : vector&lt;string&gt;</text>
+    <text x="32" y="510" font-size="9.2" fill="#1e293b">+ createPresetLayers(presetName)</text>
+
+    <rect x="24" y="535" width="306" height="82" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+    <line x1="24" y1="558" x2="330" y2="558" stroke="#cbd5e1"/>
+    <text x="177" y="551" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">StrategyFactory</text>
+    <text x="32" y="576" font-size="9.2" fill="#1e293b">+ createEnhancer(EnhancementType)</text>
+    <text x="32" y="592" font-size="9.2" fill="#1e293b">+ createExporter(ExportFormat)</text>
+    <text x="32" y="608" font-size="8.8" fill="#475569">Returns unique_ptr to abstract Strategy</text>
+
+    <!-- Strategy Interfaces & Concrete -->
+    <rect x="380" y="375" width="265" height="68" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+    <line x1="380" y1="402" x2="645" y2="402" stroke="#cbd5e1"/>
+    <text x="512" y="388" text-anchor="middle" font-size="9" fill="#475569">&lt;&lt;interface&gt;&gt;</text>
+    <text x="512" y="399" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">IEnhancementStrategy</text>
+    <text x="388" y="419" font-size="9.3" fill="#1e293b">+ apply(ImageBuffer&amp;) : void</text>
+    <text x="388" y="434" font-size="9.3" fill="#1e293b">+ getName() / getDescription()</text>
+
+    <rect x="380" y="488" width="265" height="128" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+    <line x1="380" y1="510" x2="645" y2="510" stroke="#cbd5e1"/>
+    <text x="512" y="503" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Concrete Enhancement Strategies</text>
+    <text x="390" y="530" font-size="9.5" fill="#1e293b">1. NoneEnhancementStrategy</text>
+    <text x="390" y="552" font-size="9.5" fill="#1e293b">2. AutoLevelsStrategy (1%-99% stretch)</text>
+    <text x="390" y="574" font-size="9.5" fill="#1e293b">3. SharpenStrategy (3x3 convolution)</text>
+    <text x="390" y="596" font-size="9.5" fill="#1e293b">4. SobelEdgeStrategy (2D gradient)</text>
+
+    <rect x="680" y="375" width="270" height="68" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+    <line x1="680" y1="402" x2="950" y2="402" stroke="#cbd5e1"/>
+    <text x="815" y="388" text-anchor="middle" font-size="9" fill="#475569">&lt;&lt;interface&gt;&gt;</text>
+    <text x="815" y="399" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">IExportStrategy</text>
+    <text x="688" y="419" font-size="9.3" fill="#1e293b">+ exportImage(ImageBuffer&amp;, path, err)</text>
+    <text x="688" y="434" font-size="9.3" fill="#1e293b">+ getFormatName() / estimateFileSize()</text>
+
+    <rect x="680" y="488" width="270" height="128" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+    <line x1="680" y1="510" x2="950" y2="510" stroke="#cbd5e1"/>
+    <text x="815" y="503" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Concrete Export Strategies</text>
+    <text x="690" y="530" font-size="9.5" fill="#1e293b">1. PngExportStrategy (GDI+ lossless)</text>
+    <text x="690" y="552" font-size="9.5" fill="#1e293b">2. BmpExportStrategy (24-bit BGR)</text>
+    <text x="690" y="574" font-size="9.5" fill="#1e293b">3. PpmExportStrategy (Binary P6)</text>
+    <text x="690" y="596" font-size="9.5" fill="#1e293b">4. AsciiArtExportStrategy (.txt portrait)</text>
+
+    <!-- Strategy arrows -->
+    <line x1="512" y1="488" x2="512" y2="444" stroke="#1e293b" stroke-width="1.3" marker-end="url(#inherit)"/>
+    <line x1="815" y1="488" x2="815" y2="444" stroke="#1e293b" stroke-width="1.3" marker-end="url(#inherit)"/>
+    <line x1="480" y1="270" x2="480" y2="373" stroke="#1e293b" stroke-width="1.3" marker-start="url(#diamond-fill)" marker-end="url(#arrow)"/>
+    <path d="M 550 270 L 550 322 L 815 322 L 815 373" fill="none" stroke="#1e293b" stroke-width="1.3" marker-start="url(#diamond-fill)" marker-end="url(#arrow)"/>
+
+    <!-- Factory dashed creation arrows (routed cleanly outside text boxes) -->
+    <line x1="253" y1="425" x2="253" y2="360" stroke="#7e22ce" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+    <path d="M 330 560 L 352 560 L 352 409 L 378 409" fill="none" stroke="#7e22ce" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+    <path d="M 330 588 L 368 588 L 368 462 L 662 462 L 662 409 L 678 409" fill="none" stroke="#7e22ce" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+  </svg>
+  <div class="diagram-caption">Figure 1: PixelForge UML Class Diagram showing Decorator, Factory, Strategy, and Observer relationships.</div>
+</div>
+
+<h2>7. Implementation</h2>
+<p>
+  Below are the core C++17 source excerpts showing how each pattern is implemented in <code>PixelForge/src/patterns/</code>.
+</p>
+
+<h3>7.1 Decorator Pattern (<code>IImageSource.h</code> &amp; <code>ImageFilterDecorator.h</code>)</h3>
+<pre>class IImageSource {
+public:
+    virtual ~IImageSource() = default;
+    virtual ImageBuffer render() const = 0;
+    virtual std::string describe() const = 0;
+};
+
+class ImageFilterDecorator : public IImageSource {
+public:
+    ImageBuffer render() const override {
+        ImageBuffer img = wrapped_ ? wrapped_-&gt;render() : ImageBuffer{};
+        if (enabled_ &amp;&amp; !img.empty()) {
+            applyEffect(img);
+        }
+        return img;
+    }
+protected:
+    virtual void applyEffect(ImageBuffer&amp; image) const = 0;
+    std::shared_ptr&lt;IImageSource&gt; wrapped_;
+    float param_ = 0.0f;
+    bool enabled_ = true;
+};</pre>
+
+<h3>7.2 Factory Pattern (<code>FilterFactory.cpp</code> &amp; <code>StrategyFactory.cpp</code>)</h3>
+<pre>std::shared_ptr&lt;ImageFilterDecorator&gt; FilterFactory::createFilter(
+    FilterType type, std::shared_ptr&lt;IImageSource&gt; source, float param) {
+    switch (type) {
+        case FilterType::Grayscale:   return std::make_shared&lt;GrayscaleDecorator&gt;(std::move(source), param);
+        case FilterType::Sepia:       return std::make_shared&lt;SepiaDecorator&gt;(std::move(source), param);
+        case FilterType::BoxBlur:     return std::make_shared&lt;BoxBlurDecorator&gt;(std::move(source), param);
+        case FilterType::Vignette:    return std::make_shared&lt;VignetteDecorator&gt;(std::move(source), param);
+        // ... Brightness, Contrast, Invert, Pixelate, FrameBorder, Watermark
+    }
+    throw std::invalid_argument("Unhandled FilterType");
+}</pre>
+
+<h3>7.3 Strategy Pattern (<code>IEnhancementStrategy.h</code> &amp; <code>IExportStrategy.h</code>)</h3>
+<pre>class IEnhancementStrategy {
+public:
+    virtual ~IEnhancementStrategy() = default;
+    virtual void apply(ImageBuffer&amp; image) const = 0;
+    virtual std::string getName() const = 0;
+};
+
+class IExportStrategy {
+public:
+    virtual ~IExportStrategy() = default;
+    virtual bool exportImage(const ImageBuffer&amp; img, const std::string&amp; path, std::string&amp; err) const = 0;
+    virtual std::string getFormatName() const = 0;
+    virtual size_t estimateFileSize(const ImageBuffer&amp; image) const = 0;
+};</pre>
+
+<h3>7.4 Observer Pattern (<code>ImageDocument.cpp</code>)</h3>
+<pre>void ImageDocument::rebuildAndRender(DocumentEventType eventType, const std::string&amp; summary) {
+    std::shared_ptr&lt;IImageSource&gt; current = baseSource_;
+    for (const auto&amp; spec : layerSpecs_) {
+        auto decorator = FilterFactory::createFilter(spec.type, current, spec.param);
+        decorator-&gt;setEnabled(spec.enabled);
+        current = std::move(decorator);
+    }
+    pipelineHead_ = std::move(current);
+
+    cachedProcessed_ = pipelineHead_-&gt;render();
+    if (enhancementStrategy_ &amp;&amp; !cachedProcessed_.empty()) {
+        enhancementStrategy_-&gt;apply(cachedProcessed_);
+    }
+    notifyObservers(eventType, summary);
+}</pre>
+
+<h2>8. Component Interaction</h2>
+<p>
+  During runtime execution, user actions in <code>StudioApp</code> never manipulate pixels or DirectX textures directly. Instead, UI interactions call commands on <code>ImageDocument</code>, which orchestrates all four patterns in a clean unidirectional dataflow:
+</p>
+<div class="diagram-card">
+  <svg viewBox="0 0 920 140" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family: 'Segoe UI', Arial, sans-serif;">
+    <defs>
+      <marker id="flowArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M 0 1 L 9 5 L 0 9 z" fill="#1d4ed8"/>
+      </marker>
+    </defs>
+    <rect x="12" y="25" width="150" height="86" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4"/>
+    <text x="87" y="52" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">1. StudioApp (UI)</text>
+    <text x="87" y="72" text-anchor="middle" font-size="9" fill="#334155">User clicks Filter,</text>
+    <text x="87" y="86" text-anchor="middle" font-size="9" fill="#334155">Slider, or Strategy</text>
+
+    <line x1="162" y1="68" x2="198" y2="68" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#flowArrow)"/>
+
+    <rect x="200" y="25" width="165" height="86" rx="6" fill="#faf5ff" stroke="#7e22ce" stroke-width="1.4"/>
+    <text x="282" y="52" text-anchor="middle" font-size="10.5" font-weight="700" fill="#6b21a8">2. Factory</text>
+    <text x="282" y="72" text-anchor="middle" font-size="9" fill="#334155">FilterFactory wraps</text>
+    <text x="282" y="86" text-anchor="middle" font-size="9" fill="#334155">new Decorator layer</text>
+
+    <line x1="365" y1="68" x2="401" y2="68" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#flowArrow)"/>
+
+    <rect x="403" y="25" width="165" height="86" rx="6" fill="#fff1f2" stroke="#be123c" stroke-width="1.4"/>
+    <text x="485" y="52" text-anchor="middle" font-size="10.5" font-weight="700" fill="#9f1239">3. Render Pipeline</text>
+    <text x="485" y="72" text-anchor="middle" font-size="9" fill="#334155">Decorator chain +</text>
+    <text x="485" y="86" text-anchor="middle" font-size="9" fill="#334155">Enhancement Strategy</text>
+
+    <line x1="568" y1="68" x2="604" y2="68" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#flowArrow)"/>
+
+    <rect x="606" y="25" width="135" height="86" rx="6" fill="#f0fdf4" stroke="#15803d" stroke-width="1.4"/>
+    <text x="673" y="52" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">4. Notify</text>
+    <text x="673" y="72" text-anchor="middle" font-size="9" fill="#334155">ImageDocument emits</text>
+    <text x="673" y="86" text-anchor="middle" font-size="9" fill="#334155">DocumentEvent</text>
+
+    <line x1="741" y1="68" x2="774" y2="68" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#flowArrow)"/>
+
+    <rect x="776" y="14" width="132" height="110" rx="6" fill="#fefce8" stroke="#a16207" stroke-width="1.4"/>
+    <text x="842" y="36" text-anchor="middle" font-size="10" font-weight="700" fill="#854d0e">5. 3 Observers</text>
+    <text x="842" y="56" text-anchor="middle" font-size="8.8" fill="#334155">• DX11 Canvas GPU</text>
+    <text x="842" y="74" text-anchor="middle" font-size="8.8" fill="#334155">• RGB Histogram</text>
+    <text x="842" y="92" text-anchor="middle" font-size="8.8" fill="#334155">• Activity Log</text>
+    <text x="842" y="110" text-anchor="middle" font-size="8.2" fill="#64748b">(Auto-synchronized)</text>
+  </svg>
+  <div class="diagram-caption">Figure 2: Runtime execution flow from UI interaction through Decorator, Factory, Strategy, and Observer updates.</div>
+</div>
+
+<h2>9. Benefits of Using the Patterns</h2>
+<table>
+  <thead>
+    <tr>
+      <th style="width: 22%;">Quality Attribute</th>
+      <th style="width: 38%;">Without Design Patterns</th>
+      <th style="width: 40%;">With PixelForge Patterns</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Flexibility</strong></td>
+      <td>Fixed filter order hardcoded in monolithic render function.</td>
+      <td>Users stack, toggle, and reorder any combination of 10 decorators live.</td>
+    </tr>
+    <tr>
+      <td><strong>Extensibility</strong></td>
+      <td>Adding a filter or export format requires editing multiple switch statements and UI panels.</td>
+      <td>Adding a new filter only adds one class + one entry in <code>FilterFactory::getCatalog()</code>.</td>
+    </tr>
+    <tr>
+      <td><strong>Low Coupling &amp; Cohesion</strong></td>
+      <td>Image processing math intertwined with DirectX 11 and Win32 dialogs.</td>
+      <td><code>pixelforge_core</code> compiles as a standalone library with zero DirectX/ImGui dependencies.</td>
+    </tr>
+    <tr>
+      <td><strong>Testability</strong></td>
+      <td>Testing filters requires launching the full GUI window.</td>
+      <td><code>PixelForgeTests.exe</code> tests all 4 patterns headlessly with mock observers in milliseconds.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>10. Conclusion</h2>
+<p>
+  <strong>PixelForge</strong> demonstrates how Software Design Patterns solve authentic engineering problems in a real-time C++17 desktop application. By combining <strong>Decorator</strong> for composable non-destructive image pipelines, <strong>Factory</strong> for centralized filter and strategy creation, <strong>Strategy</strong> for interchangeable enhancement and export engines, and <strong>Observer</strong> for decoupled DirectX 11, histogram, and logging views, the architecture achieves high cohesion, low coupling, and effortless extensibility.
+</p>
+<div class="callout">
+  <strong>Build &amp; Verification Summary:</strong> Compiled cleanly with MSVC 19.44 (<code>/W4</code>, C++17) via <code>PixelForge\build.bat</code>. Automated unit tests in <code>PixelForgeTests.exe</code> passed all four pattern suites (Decorator, Factory, Strategy, Observer — exit code <code>0</code>), and <code>PixelForge.exe --smoke-test</code> verified DirectX 11 device creation, Dear ImGui rendering, and all three attached UI observers (exit code <code>0</code>).
+</div>
+
+</body>
+</html>
