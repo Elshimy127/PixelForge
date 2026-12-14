@@ -5,9 +5,13 @@
 #include "CanvasTextureObserver.h"
 #include "HistogramObserver.h"
 
+#include <array>
+#include <cstddef>
 #include <string>
+#include <vector>
 
 struct ImFont;
+struct ID3D11ShaderResourceView;
 
 namespace pixelforge {
 
@@ -17,7 +21,7 @@ enum class CompareMode {
     SideBySide
 };
 
-/// @brief Dear ImGui studio presentation layer bound to ImageDocument via Observers and Factories.
+/// @brief Dear ImGui studio presentation layer styled after the PixelForge warm editorial design system.
 class StudioApp {
 public:
     StudioApp(
@@ -28,10 +32,18 @@ public:
         void* hwnd);
 
     static void applyStudioTheme();
+    void setHeaderFont(ImFont* font) { headerFont_ = font; }
     void setMonospaceFont(ImFont* font) { monoFont_ = font; }
+    void setLogoTexture(ID3D11ShaderResourceView* srv) { logoSRV_ = srv; }
+    void setSkipSplash(bool skip) { showSplash_ = !skip; }
+
     void renderFrame();
 
 private:
+    void updateAnimations(float dt);
+    void triggerToast(const std::string& message, bool isError = false);
+
+    void renderSplashScreen();
     void renderTopToolbar();
     void renderLeftSidebar(float width, float height);
     void renderCenterViewport(float width, float height);
@@ -46,18 +58,30 @@ private:
 
     void renderPatternInspectorModal();
     void renderAsciiPreviewModal();
+    void renderToastOverlay();
 
     ImageDocument& document_;
     CanvasTextureObserver& canvasObserver_;
     HistogramObserver& histogramObserver_;
     ActivityLogObserver& logObserver_;
     void* hwnd_ = nullptr;
+    ImFont* headerFont_ = nullptr;
     ImFont* monoFont_ = nullptr;
+    ID3D11ShaderResourceView* logoSRV_ = nullptr;
 
+    // Startup splash animation state
+    bool showSplash_ = true;
+    bool splashExiting_ = false;
+    float splashElapsed_ = 0.0f;
+    float splashExitAlpha_ = 1.0f;
+
+    // Studio interaction state
     int selectedSampleIdx_ = 0;
     int selectedPresetIdx_ = -1;
     CompareMode compareMode_ = CompareMode::Processed;
+    float comparePillAnim_ = 0.0f;
     float splitRatio_ = 0.5f;
+    float wipeHandleHoverAnim_ = 0.0f;
 
     EnhancementType activeEnhancement_ = EnhancementType::None;
     ExportFormat activeExportFormat_ = ExportFormat::PNG;
@@ -66,8 +90,32 @@ private:
     bool showAsciiPreview_ = false;
     std::string asciiPreviewCache_;
 
-    std::string statusMessage_;
-    bool statusIsError_ = false;
+    // Live micro-animation state
+    float animTime_ = 0.0f;
+    float sessionSeconds_ = 0.0f;
+    std::array<float, 10> filterHoverAnim_{};
+    std::array<float, 10> filterClickFlash_{};
+    std::vector<float> layerToggleAnim_;
+
+    size_t lastUploadCount_ = 0;
+    float canvasPulse_ = 0.0f;
+
+    size_t lastLogCount_ = 0;
+    float logFlash_ = 0.0f;
+
+    // Smoothly interpolated RGB histogram bins
+    std::array<float, 256> smoothRed_{};
+    std::array<float, 256> smoothGreen_{};
+    std::array<float, 256> smoothBlue_{};
+    std::array<float, 256> smoothLuma_{};
+    float smoothShadow_ = 33.0f;
+    float smoothMidtone_ = 34.0f;
+    float smoothHighlight_ = 33.0f;
+
+    // Floating toast notification state
+    std::string toastMessage_;
+    bool toastIsError_ = false;
+    float toastTimer_ = 0.0f;
 };
 
 }  // namespace pixelforge

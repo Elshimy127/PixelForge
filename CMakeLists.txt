@@ -57,6 +57,7 @@ target_link_libraries(PixelForge PRIVATE
     d3d11
     dxgi
     d3dcompiler
+    dwmapi
     gdiplus
     comdlg32
     user32
@@ -67,6 +68,13 @@ if(MSVC)
     target_compile_options(PixelForge PRIVATE /W4 /EHsc)
     target_link_options(PixelForge PRIVATE /ENTRY:mainCRTStartup)
 endif()
+
+add_custom_command(TARGET PixelForge POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:PixelForge>/assets"
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        "${CMAKE_CURRENT_SOURCE_DIR}/assets/logo.png"
+        "$<TARGET_FILE_DIR:PixelForge>/assets/logo.png"
+)
 
 # Automated Unit Test Executable
 add_executable(PixelForgeTests

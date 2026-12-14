@@ -8,16 +8,16 @@ namespace pixelforge {
 
 const std::vector<FilterMetadata>& FilterFactory::getCatalog() {
     static const std::vector<FilterMetadata> kCatalog = {
-        {FilterType::Grayscale,   "Grayscale",    "Color",    "Desaturates pixels using perceptual Rec.601 luminance.",   "Intensity %", 100.0f,   0.0f, 100.0f},
-        {FilterType::Sepia,       "Sepia",        "Color",    "Applies warm vintage sepia tone transformation.",           "Intensity %",  80.0f,   0.0f, 100.0f},
-        {FilterType::Brightness,  "Brightness",   "Color",    "Shifts RGB intensity linearly up or down.",               "Delta",        15.0f, -100.0f, 100.0f},
-        {FilterType::Contrast,    "Contrast",     "Color",    "Expands or compresses tonal contrast around midpoint.",    "Factor",       25.0f, -100.0f, 100.0f},
-        {FilterType::Invert,      "Invert",       "Color",    "Inverts color channels for negative film look.",          "Blend %",     100.0f,   0.0f, 100.0f},
-        {FilterType::BoxBlur,     "Box Blur",     "Spatial",  "Fast two-pass separable box blur convolution.",           "Radius px",     3.0f,   1.0f,  12.0f},
-        {FilterType::Vignette,    "Vignette",     "Spatial",  "Darkens frame corners radially toward edges.",            "Strength %",   55.0f,   0.0f, 100.0f},
-        {FilterType::Pixelate,    "Pixelate",     "Spatial",  "Downsamples pixels into crisp mosaic blocks.",            "Block px",      8.0f,   2.0f,  24.0f},
-        {FilterType::FrameBorder, "Frame Border", "Overlay",  "Draws a studio charcoal frame with warm inner matte.",    "Width px",     16.0f,   4.0f,  40.0f},
-        {FilterType::Watermark,   "Watermark",    "Overlay",  "Stamps a PixelForge signature in the bottom-right corner.", "Opacity %",   70.0f,  10.0f, 100.0f}
+        {FilterType::Grayscale,   "Grayscale",    "Color",    "Desaturates pixels using perceptual Rec.601 luminance.",   "Intensity",  "%",  100.0f,   0.0f, 100.0f},
+        {FilterType::Sepia,       "Sepia",        "Color",    "Applies warm vintage sepia tone transformation.",           "Intensity",  "%",   80.0f,   0.0f, 100.0f},
+        {FilterType::Brightness,  "Brightness",   "Color",    "Shifts RGB intensity linearly up or down.",               "Exposure",   "",    15.0f, -100.0f, 100.0f},
+        {FilterType::Contrast,    "Contrast",     "Color",    "Expands or compresses tonal contrast around midpoint.",    "Boost",      "",    25.0f, -100.0f, 100.0f},
+        {FilterType::Invert,      "Invert",       "Color",    "Inverts color channels for negative film look.",          "Blend",      "%",  100.0f,   0.0f, 100.0f},
+        {FilterType::BoxBlur,     "Box Blur",     "Spatial",  "Fast two-pass separable box blur convolution.",           "Radius",     "px",   3.0f,   1.0f,  12.0f},
+        {FilterType::Vignette,    "Vignette",     "Spatial",  "Darkens frame corners radially toward edges.",            "Falloff",    "%",   55.0f,   0.0f, 100.0f},
+        {FilterType::Pixelate,    "Pixelate",     "Spatial",  "Downsamples pixels into crisp mosaic blocks.",            "Block Size", "px",   8.0f,   2.0f,  24.0f},
+        {FilterType::FrameBorder, "Frame Border", "Overlay",  "Draws a studio charcoal frame with warm inner matte.",    "Width",      "px",  16.0f,   4.0f,  40.0f},
+        {FilterType::Watermark,   "Watermark",    "Overlay",  "Stamps a PixelForge signature in the bottom-right corner.", "Opacity",    "%",   70.0f,  10.0f, 100.0f}
     };
     return kCatalog;
 }

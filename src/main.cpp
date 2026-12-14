@@ -10,10 +10,12 @@
 #include "imgui_impl_win32.h"
 
 #include <d3d11.h>
+#include <dwmapi.h>
 #include <tchar.h>
 #include <windows.h>
 
 #include <cstring>
+#include <filesystem>
 #include <string>
 
 extern IMGUI_IMPL_API LRESULT ImGui_ImplWin32_WndProcHandler(
@@ -187,6 +189,10 @@ int main(int argc, char** argv) {
         return 1;
     }
 
+    // Use light native title bar to harmonize with the warm ivory Stitch studio theme
+    const BOOL useDarkTitleBar = FALSE;
+    DwmSetWindowAttribute(hwnd, 20 /* DWMWA_USE_IMMERSIVE_DARK_MODE */, &useDarkTitleBar, sizeof(useDarkTitleBar));
+
     if (!CreateDeviceD3D(hwnd)) {
         CleanupDeviceD3D();
         DestroyWindow(hwnd);
@@ -205,14 +211,18 @@ int main(int argc, char** argv) {
 
     pixelforge::StudioApp::applyStudioTheme();
 
-    // Load crisp Segoe UI + Consolas fonts if available on Windows
+    // Load crisp Segoe UI + Semibold + Consolas fonts if available on Windows
     ImFont* mainFont = nullptr;
+    ImFont* headerFont = nullptr;
     ImFont* monoFont = nullptr;
     if (GetFileAttributesA("C:\\Windows\\Fonts\\segoeui.ttf") != INVALID_FILE_ATTRIBUTES) {
-        mainFont = io.Fonts->AddFontFromFileTTF("C:\\Windows\\Fonts\\segoeui.ttf", 16.0f);
+        mainFont = io.Fonts->AddFontFromFileTTF("C:\\Windows\\Fonts\\segoeui.ttf", 15.5f);
     }
     if (!mainFont) {
-        io.Fonts->AddFontDefault();
+        mainFont = io.Fonts->AddFontDefault();
+    }
+    if (GetFileAttributesA("C:\\Windows\\Fonts\\seguisb.ttf") != INVALID_FILE_ATTRIBUTES) {
+        headerFont = io.Fonts->AddFontFromFileTTF("C:\\Windows\\Fonts\\seguisb.ttf", 17.5f);
     }
     if (GetFileAttributesA("C:\\Windows\\Fonts\\consola.ttf") != INVALID_FILE_ATTRIBUTES) {
         monoFont = io.Fonts->AddFontFromFileTTF("C:\\Windows\\Fonts\\consola.ttf", 12.5f);
@@ -232,14 +242,60 @@ int main(int argc, char** argv) {
     document.attachObserver(&logObserver);
 
     document.setBaseImage(pixelforge::ImageLoader::generateSunsetLandscape(), "Sunset Landscape");
-    if (smokeTest) {
-        document.applyPreset("Vintage Film");
+    document.applyPreset("Vintage Film");
+
+    // Load PixelForge hexagonal aperture logo texture for splash screen & toolbar
+    ID3D11Texture2D* logoTexture = nullptr;
+    ID3D11ShaderResourceView* logoSRV = nullptr;
+    {
+        char exePathBuf[MAX_PATH] = {};
+        GetModuleFileNameA(nullptr, exePathBuf, MAX_PATH);
+        const std::filesystem::path exeDir = std::filesystem::path(exePathBuf).parent_path();
+        const std::filesystem::path candidates[] = {
+            exeDir / "assets" / "logo.png",
+            exeDir.parent_path() / "assets" / "logo.png",
+            std::filesystem::path("PixelForge/assets/logo.png"),
+            std::filesystem::path("assets/logo.png")
+        };
+        pixelforge::ImageBuffer logoImg;
+        std::string logoErr;
+        for (const auto& candidate : candidates) {
+            if (std::filesystem::exists(candidate) &&
+                pixelforge::ImageLoader::loadFromFile(candidate.string(), logoImg, logoErr) &&
+                !logoImg.empty()) {
+                D3D11_TEXTURE2D_DESC desc{};
+                desc.Width = static_cast<UINT>(logoImg.width());
+                desc.Height = static_cast<UINT>(logoImg.height());
+                desc.MipLevels = 1;
+                desc.ArraySize = 1;
+                desc.Format = DXGI_FORMAT_R8G8B8A8_UNORM;
+                desc.SampleDesc.Count = 1;
+                desc.Usage = D3D11_USAGE_DEFAULT;
+                desc.BindFlags = D3D11_BIND_SHADER_RESOURCE;
+
+                D3D11_SUBRESOURCE_DATA initData{};
+                initData.pSysMem = logoImg.rawData();
+                initData.SysMemPitch = static_cast<UINT>(logoImg.width() * 4);
+
+                if (SUCCEEDED(g_pd3dDevice->CreateTexture2D(&desc, &initData, &logoTexture)) && logoTexture) {
+                    D3D11_SHADER_RESOURCE_VIEW_DESC srvDesc{};
+                    srvDesc.Format = desc.Format;
+                    srvDesc.ViewDimension = D3D11_SRV_DIMENSION_TEXTURE2D;
+                    srvDesc.Texture2D.MipLevels = 1;
+                    g_pd3dDevice->CreateShaderResourceView(logoTexture, &srvDesc, &logoSRV);
+                }
+                break;
+            }
+        }
     }
 
     pixelforge::StudioApp studio(document, canvasObserver, histogramObserver, logObserver, hwnd);
+    studio.setHeaderFont(headerFont);
     studio.setMonospaceFont(monoFont);
+    studio.setLogoTexture(logoSRV);
+    studio.setSkipSplash(smokeTest);
 
-    const float clearColor[4] = {0.075f, 0.082f, 0.106f, 1.0f};
+    const float clearColor[4] = {1.000f, 0.973f, 0.941f, 1.0f};
     bool done = false;
     int smokeFrames = 0;
 
@@ -294,6 +350,15 @@ int main(int argc, char** argv) {
     document.detachObserver(&logObserver);
     document.detachObserver(&histogramObserver);
     document.detachObserver(&canvasObserver);
+
+    if (logoSRV) {
+        logoSRV->Release();
+        logoSRV = nullptr;
+    }
+    if (logoTexture) {
+        logoTexture->Release();
+        logoTexture = nullptr;
+    }
 
     ImGui_ImplDX11_Shutdown();
     ImGui_ImplWin32_Shutdown();

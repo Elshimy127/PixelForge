@@ -27,6 +27,7 @@ struct FilterMetadata {
     std::string category;
     std::string description;
     std::string paramLabel;
+    std::string paramUnit;
     float defaultParam;
     float minParam;
     float maxParam;
