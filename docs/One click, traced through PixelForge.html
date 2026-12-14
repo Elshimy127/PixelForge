@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One click, traced through PixelForge</title>
+<meta name="claude:search" content="An animated, step-by-step explainer that follows one Sepia click through PixelForge's Factory, Decorator, Strategy and Observer patterns. Step through or autoplay, toggle filters and enhancement, and watch a real pixel and a live image change at each stage. Like a visual debugger for a design-pattern pipeline.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff6ee,#16120f);--card:light-dark(#fefcf8,#211b17);--line:light-dark(#e6d7c6,#3a302a);--sh:light-dark(#eadfd0,#0c0907);--ink:light-dark(#1f1818,#f2ebe3);--mut:light-dark(#7b6a5d,#b3a294);--soft:light-dark(#f4ebe0,#2a231e);
+--fac:light-dark(#873909,#e5915a);--dec:light-dark(#0b6a87,#5cc3e0);--str:light-dark(#6d28d9,#b69cff);--obs:light-dark(#0f6b4f,#57d1a5);--ui:light-dark(#1f1818,#f2ebe3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg) radial-gradient(circle,var(--line) 1.4px,transparent 1.8px) 0 0/28px 28px;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+code,pre,.m{font-family:'JetBrains Mono',ui-monospace,monospace}
+pre{overflow-x:auto}
+.wrap{max-width:1240px;margin:0 auto;padding:24px 20px 48px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;box-shadow:5px 5px 0 var(--sh)}
+button{font:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><div class="wrap">
+
+<style>
+header h1{font-size:clamp(30px,4.2vw,46px);line-height:1.05;margin:4px 0 8px;font-weight:900;letter-spacing:-.02em}
+header p{margin:0;color:var(--mut);max-width:70ch}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0 16px}
+.btn{min-height:44px;padding:0 18px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700}
+.btn:focus-visible,.seg button:focus-visible{outline:3px solid var(--dec);outline-offset:2px}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dots{display:flex;gap:6px;margin-right:auto}
+.dots button{width:44px;height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--mut);font-weight:800}
+.dots button.on{color:#fff;border-color:transparent}
+.seg{display:flex;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.seg span{padding:0 10px;align-self:center;font-size:13px;color:var(--mut);font-weight:700}
+.seg button{min-height:40px;border:0;background:none;color:var(--ink);padding:0 12px;font-weight:700;font-size:14px}
+.seg button.on{background:var(--soft);color:var(--ink);box-shadow:inset 0 -3px 0 var(--fac)}
+</style>
+<header>
+<h1>One click on “Sepia”, traced through all 4 patterns</h1>
+<p>Step through PixelForge like a debugger. Each step shows which pattern acts, the code that runs, what changes in memory, and what happens to the pixel at <b>(100, 100)</b>, which starts as a sunset orange.</p>
+</header>
+<div class="bar">
+<div class="dots" id="dots"></div>
+<button class="btn" id="prev">← Prev</button><button class="btn pri" id="play">▶ Play</button><button class="btn" id="next">Next →</button>
+</div>
+<div class="bar" style="margin-top:0">
+<div class="seg" role="group" aria-label="Filters"><span>Filters</span><button id="f1" class="on">Sepia</button><button id="f2">Sepia + Vignette</button></div>
+<div class="seg" role="group" aria-label="Enhancement"><span>Enhancement</span><button id="e0" class="on">None</button><button id="e1">Sobel edges</button></div>
+</div>
+
+<style>
+.main{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:820px){.main{grid-template-columns:minmax(0,1fr)}.flow{display:none}}
+.flow{position:relative;padding:18px}
+.node{position:relative;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);margin-bottom:26px;transition:transform .35s,border-color .35s,background .35s}
+.node:last-child{margin-bottom:0}
+.node:not(:last-child)::after{content:"";position:absolute;left:50%;bottom:-26px;width:2px;height:24px;background:var(--line)}
+.node b{display:block;font-size:15px;padding-right:86px;overflow-wrap:anywhere}.node small{color:var(--mut);font-size:13px}
+.node .pt{position:absolute;right:10px;top:10px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:10px;color:#fff}
+.node.on{transform:scale(1.04);background:var(--soft)}
+.node.done{opacity:.75}
+.obsrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}
+.obsrow i{font-style:normal;font-size:11px;font-weight:700;text-align:center;border:1.5px solid var(--obs);color:var(--obs);border-radius:8px;padding:3px 2px}
+#pkt{position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;background:var(--fac);box-shadow:0 0 0 6px color-mix(in srgb,var(--fac) 25%,transparent);transition:top .7s cubic-bezier(.6,0,.3,1),left .7s,background .4s;z-index:2;pointer-events:none}
+.insp{padding:22px 24px;min-height:560px}
+.tag{display:inline-block;font-size:13px;font-weight:800;padding:4px 12px;border-radius:14px;color:#fff;margin-bottom:6px}
+.insp h2{font-size:clamp(24px,2.6vw,32px);line-height:1.1;margin:4px 0 10px;font-weight:900}
+.insp .what{margin:0 0 14px;max-width:70ch}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:980px){.cols{grid-template-columns:minmax(0,1fr)}}
+pre.code{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--soft);border-radius:12px;padding:14px 16px;font-size:13.5px;line-height:1.6}
+pre.code .hl{background:color-mix(in srgb,var(--fac) 22%,transparent);border-radius:4px;padding:1px 3px}
+pre.code .c{color:var(--mut)}
+.why{margin-top:16px;border-left:5px solid var(--mut);background:var(--soft);border-radius:0 12px 12px 0;padding:12px 16px;font-size:15px}
+.why b{display:block;font-size:13px;color:var(--mut);margin-bottom:2px}
+.viz{position:relative}
+.lbl{font-size:13px;font-weight:800;color:var(--mut);margin:0 0 6px}
+.fx{opacity:0;transform:translateY(10px);transition:opacity .45s,transform .45s}
+.fx.in{opacity:1;transform:none}
+.heap{border:2px dashed var(--line);border-radius:12px;padding:10px;margin-top:8px}
+.obj{border:2px solid var(--dec);border-radius:10px;padding:8px 12px;margin:6px 0;background:var(--card);font-size:13.5px}
+.obj b{color:var(--dec)}
+.obj .m{font-size:12.5px;line-height:1.6;color:var(--ink)}
+.ptr{font-size:12.5px;font-weight:700;color:var(--fac)}
+.chain{display:grid;gap:8px}
+.lnk{display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card);font-size:14px;transition:border-color .3s}
+.lnk .sw{width:34px;height:34px;border-radius:8px;border:2px solid var(--line);flex:none;transition:background .4s}
+.lnk .rgb{margin-left:auto;font-size:12.5px;color:var(--mut)}
+.lnk.go{border-color:var(--dec)}
+.ph{font-size:12.5px;font-weight:800;color:var(--dec);min-height:20px}
+.slot{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.plug{border:2px solid var(--str);border-radius:10px;padding:10px 14px;font-weight:800;color:var(--str);background:var(--card)}
+.obsg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+@media(max-width:600px){.obsg{grid-template-columns:minmax(0,1fr)}}
+.oc{border:2px solid var(--obs);border-radius:12px;padding:10px;background:var(--card)}
+.oc b{font-size:13px;color:var(--obs);display:block;margin-bottom:6px}
+.oc canvas{width:100%;display:block;border-radius:6px;background:var(--soft)}
+.oc .log{font-size:12px;line-height:1.5}
+.oc.ping{animation:ping .8s}
+@keyframes ping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--obs) 60%,transparent)}100%{box-shadow:0 0 0 14px transparent}}
+.app{border:2px solid var(--line);border-radius:12px;overflow:hidden;background:var(--soft)}
+.app .tb{display:flex;gap:6px;padding:8px 10px;border-bottom:2px solid var(--line);font-size:12px;font-weight:800;color:var(--mut)}
+.app .tb i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.app .bd{display:grid;grid-template-columns:90px minmax(0,1fr) 120px;gap:8px;padding:8px}
+.app .side div{font-size:11px;font-weight:700;padding:5px 6px;border-radius:6px;margin-bottom:4px;background:var(--card)}
+.app canvas{width:100%;display:block;border-radius:6px}
+</style>
+<div class="main">
+<div class="card flow" id="flow">
+<div id="pkt"></div>
+<div class="node" data-n="0"><span class="pt" style="background:var(--ui)">UI</span><b>StudioApp</b><small>you click “Sepia”</small></div>
+<div class="node" data-n="1"><span class="pt" style="background:var(--obs)">Subject</span><b>ImageDocument</b><small>central coordinator</small></div>
+<div class="node" data-n="2"><span class="pt" style="background:var(--fac)">Factory</span><b>FilterFactory</b><small>builds objects from enums</small></div>
+<div class="node" data-n="3"><span class="pt" style="background:var(--dec)">Decorator</span><b>pipelineHead_->render()</b><small>wrapped filters run</small></div>
+<div class="node" data-n="4"><span class="pt" style="background:var(--str)">Strategy</span><b>enhancementStrategy_</b><small>swappable post-process</small></div>
+<div class="node" data-n="5"><span class="pt" style="background:var(--obs)">Observer</span><b>notifyObservers()</b><small>broadcast DocumentEvent</small><div class="obsrow"><i>Texture</i><i>Histogram</i><i>Log</i></div></div>
+<div class="node" data-n="6"><span class="pt" style="background:var(--ui)">UI</span><b>StudioApp::renderFrame()</b><small>16 ms later, draws it</small></div>
+</div>
+<div class="card insp" id="insp"></div>
+</div>
+
+<style>
+.track{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:20px;padding:18px 20px}
+@media(max-width:820px){.track{grid-template-columns:minmax(0,1fr)}}
+.track h3{margin:0 0 4px;font-size:20px;line-height:1.15}
+.track p{margin:0;color:var(--mut);font-size:14px}
+.px{display:flex;gap:12px;margin-top:12px;flex-wrap:wrap}
+.px div{flex:1 1 120px}
+.px .big{height:70px;border-radius:12px;border:2px solid var(--line);transition:background .5s}
+.px .v{font-size:14px;font-weight:600;margin-top:4px}
+
+.imgbox canvas{width:100%;display:block;border-radius:10px;border:2px solid var(--line)}
+.imgbox .x{position:absolute;width:22px;height:22px;border:2.5px solid #fff;border-radius:50%;box-shadow:0 0 0 2px #000;transform:translate(-50%,-50%);left:12.5%;top:20%}
+</style>
+<section class="card track">
+<div><h3>Pixel (100, 100)</h3><p id="pxnote">Nothing has changed yet.</p>
+<div class="px"><div><div class="big" id="sb"></div><div class="v m" id="vb"></div><small style="color:var(--mut)">baseSource_ (original)</small></div>
+<div><div class="big" id="sp"></div><div class="v m" id="vp"></div><small style="color:var(--mut)">cachedProcessed_</small></div></div></div>
+<div class="imgbox"><p class="lbl">Original · 800×500 (drawn at half size)</p><div style="position:relative"><canvas id="cO" width="400" height="250"></canvas><span class="x"></span></div></div>
+<div class="imgbox"><p class="lbl">Processed · what the screen will show</p><div style="position:relative"><canvas id="cP" width="400" height="250"></canvas><span class="x"></span></div></div>
+</section>
+<p style="color:var(--mut);font-size:13px;margin-top:10px">The sunset is drawn by this page as a stand-in for your image. The pipeline math (sepia blend, vignette, Sobel) runs on its real pixels.</p>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const S={step:1,two:false,sobel:false,playing:false,timer:null};
+const W=400,H=250,PX=50,PY=50;
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+/* --- image + processing --- */
+const cO=$('#cO'),cP=$('#cP'),gO=cO.getContext('2d'),gP=cP.getContext('2d');
+function drawSunset(g){
+  const bands=[[0,30,'rgb(110,50,90)'],[30,75,'rgb(200,100,50)'],[75,115,'rgb(240,160,70)']];
+  bands.forEach(([a,b,c])=>{g.fillStyle=c;g.fillRect(0,a,W,b-a)});
+  g.fillStyle='rgb(255,220,120)';g.beginPath();g.arc(290,108,32,0,7);g.fill();
+  g.fillStyle='rgb(70,40,80)';g.beginPath();g.moveTo(0,170);g.lineTo(0,130);g.lineTo(80,95);g.lineTo(150,135);g.lineTo(230,100);g.lineTo(320,140);g.lineTo(400,115);g.lineTo(400,170);g.fill();
+  g.fillStyle='rgb(45,30,65)';g.fillRect(0,170,W,80);
+  g.fillStyle='rgb(240,190,100)';for(let y=176;y<245;y+=9)g.fillRect(270,y,40,4);
+}
+drawSunset(gO);
+const BASE=gO.getImageData(0,0,W,H);
+const cl=v=>v<0?0:v>255?255:Math.round(v);
+function sepia(d,amt){for(let i=0;i<d.length;i+=4){const r=d[i],g=d[i+1],b=d[i+2];
+  const sr=cl(.393*r+.769*g+.189*b),sg=cl(.349*r+.686*g+.168*b),sb=cl(.272*r+.534*g+.131*b);
+  d[i]=cl(r+(sr-r)*amt);d[i+1]=cl(g+(sg-g)*amt);d[i+2]=cl(b+(sb-b)*amt)}}
+function vignette(d,amt){const cx=W/2,cy=H/2,mx=Math.hypot(cx,cy);for(let y=0;y<H;y++)for(let x=0;x<W;x++){const k=1-amt*((Math.hypot(x-cx,y-cy)/mx)**2),i=(y*W+x)*4;d[i]=cl(d[i]*k);d[i+1]=cl(d[i+1]*k);d[i+2]=cl(d[i+2]*k)}}
+function sobel(d){const L=new Float32Array(W*H);for(let i=0;i<W*H;i++)L[i]=.299*d[i*4]+.587*d[i*4+1]+.114*d[i*4+2];
+  const o=new Uint8ClampedArray(d.length);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const p=(xx,yy)=>L[Math.min(H-1,Math.max(0,yy))*W+Math.min(W-1,Math.max(0,xx))];
+    const gx=-p(x-1,y-1)-2*p(x-1,y)-p(x-1,y+1)+p(x+1,y-1)+2*p(x+1,y)+p(x+1,y+1);
+    const gy=-p(x-1,y-1)-2*p(x,y-1)-p(x+1,y-1)+p(x-1,y+1)+2*p(x,y+1)+p(x+1,y+1);
+    const m=Math.min(1,Math.hypot(gx,gy)/180),i=(y*W+x)*4;o[i]=184*m;o[i+1]=240*m;o[i+2]=255*m;o[i+3]=255}
+  d.set(o)}
+function stage(n){ // pixels after stage n: 0 base, 1 sepia, 2 vignette(if), 3 strategy
+  const im=new ImageData(new Uint8ClampedArray(BASE.data),W,H),d=im.data;
+  if(n>=1)sepia(d,.8);if(n>=2&&S.two)vignette(d,.55);if(n>=3&&S.sobel)sobel(d);return im}
+const at=im=>{const i=(PY*W+PX)*4,d=im.data;return [d[i],d[i+1],d[i+2]]};
+const rgb=a=>`rgb(${a.join(',')})`, txt=a=>`(${a.join(', ')})`;
+
+/* --- steps --- */
+const P={ui:'--ui',fac:'--fac',dec:'--dec',str:'--str',obs:'--obs'};
+const steps=[null,
+{n:1,node:[0,1],pat:'UI → ImageDocument',col:'obs',title:'Click → document_.addFilter(Sepia)',
+ what:'StudioApp only passes an enum. ImageDocument asks the factory for Sepia’s default slider value (80) and appends a tiny config struct. No filter object exists yet and no pixel has changed.',
+ code:()=>`<span class="c">// StudioApp.cpp</span>\n<span class="hl">document_.addFilter(FilterType::Sepia);</span>\n\n<span class="c">// ImageDocument::addFilter</span>\nauto& meta = FilterFactory::getMetadata(type);\nlayerSpecs_.push_back({ type, meta.defaultParam, true });`,
+ viz:()=>`<p class="lbl">layerSpecs_ (just data)</p><pre class="code m">[\n<span class="fx">  { type: Sepia,    param: 80.0, enabled: true }</span>${S.two?`\n<span class="fx">  { type: Vignette, param: 55.0, enabled: true }</span>`:''}\n]</pre><p class="lbl fx" style="margin-top:14px">Heap: still empty. Pixel still ${txt(at(BASE))}.</p>`,
+ why:'The UI never names a concrete class. It only knows FilterType::Sepia, so adding an 11th filter never touches StudioApp.',px:0},
+{n:2,node:[2],pat:'Factory',col:'fac',title:'FilterFactory::createFilter builds the object',
+ what:'rebuildAndRender() walks layerSpecs_ and hands each one to the factory. The switch picks the class and make_shared puts it on the heap, wrapped around whatever came before.',
+ code:()=>`<span class="c">// ImageDocument::rebuildAndRender</span>\nstd::shared_ptr&lt;IImageSource&gt; cur = baseSource_;\nfor (auto& s : layerSpecs_)\n  cur = FilterFactory::createFilter(s.type, cur, s.param);\npipelineHead_ = cur;\n\n<span class="c">// FilterFactory::createFilter</span>\nswitch (type) {\n  <span class="hl">case FilterType::Sepia:</span>\n    <span class="hl">return std::make_shared&lt;SepiaDecorator&gt;(source, param);</span>${S.two?`\n  <span class="hl">case FilterType::Vignette:</span>\n    <span class="hl">return std::make_shared&lt;VignetteDecorator&gt;(source, param);</span>`:''}\n  ...\n}`,
+ viz:()=>`<p class="lbl">Heap after the loop</p><div class="heap">${S.two?`<div class="ptr fx">pipelineHead_ ↓</div><div class="obj fx"><b>VignetteDecorator</b><div class="m">wrapped_ → SepiaDecorator<br>param_ = 55.0 · enabled_ = true</div></div>`:`<div class="ptr fx">pipelineHead_ ↓</div>`}<div class="obj fx"><b>SepiaDecorator</b><div class="m">wrapped_ → BaseImageSource<br>param_ = 80.0 · enabled_ = true</div></div><div class="obj fx" style="border-color:var(--ui)"><b style="color:var(--ink)">BaseImageSource</b><div class="m">original 800×500 photo · pixel ${txt(at(BASE))}</div></div></div>`,
+ why:'All new / make_shared calls live in one switch, and callers get back an abstract ImageFilterDecorator pointer. The slider metadata lives there too, so it is never duplicated.',px:0},
+{n:3,node:[3],pat:'Decorator',col:'dec',title:'render() goes down, effects come back up',
+ what:'The call travels down the wrapped_ chain to BaseImageSource, which returns a fresh copy of the photo. On the way back up, each enabled filter runs applyEffect() on that copy.',
+ code:()=>`cachedProcessed_ = pipelineHead_->render();\n\n<span class="c">// ImageFilterDecorator::render</span>\nImageBuffer img = wrapped_->render();  <span class="c">// ↓ go down</span>\nif (enabled_) applyEffect(img);        <span class="c">// ↑ apply on way up</span>\nreturn img;\n\n<span class="c">// Sepia at (100,100): pure sepia (165,147,114)</span>\n<span class="c">// blended 80% with (200,100,50) → (172,138,101)</span>`,
+ viz:()=>{const b=at(stage(0)),s=at(stage(1)),v=at(stage(2));
+  const rows=[...(S.two?[['VignetteDecorator',v,'vignette ×(1 − 0.55·d²)']]:[]),['SepiaDecorator',s,'sepia, blend 80%'],['BaseImageSource',b,'clone original']];
+  return `<p class="lbl">The U-turn</p><div class="ph" id="ph">↓ render() calls go down…</div><div class="chain">${rows.map((r,i)=>`<div class="lnk" data-i="${i}"><span class="sw" data-c="${rgb(r[1])}"></span><div><b>${r[0]}</b><br><small style="color:var(--mut)">${r[2]}</small></div><span class="rgb m">${txt(r[1])}</span></div>`).join('')}</div>`},
+ why:'Any number of filters, in any order, can be switched on and off at runtime, with no subclass for each combination. The original is only ever cloned, never written to.',px:2,run:uturn},
+{n:4,node:[4],pat:'Strategy',col:'str',title:'enhancementStrategy_->apply(img)',
+ what:'ImageDocument holds one abstract pointer and calls apply() on it. Which algorithm runs depends only on what was plugged in earlier. Use the Enhancement switch to swap it.',
+ code:()=>`<span class="c">// earlier, when you picked it:</span>\ndoc.setEnhancementStrategy(\n  StrategyFactory::createEnhancer(EnhancementType::${S.sobel?'SobelEdge':'None'}));\n\n<span class="c">// now, inside rebuildAndRender:</span>\n<span class="hl">enhancementStrategy_->apply(cachedProcessed_);</span>`,
+ viz:()=>{const a=at(stage(2)),b=at(stage(3));return `<p class="lbl">The slot</p><div class="slot fx"><code>enhancementStrategy_ →</code><span class="plug">${S.sobel?'SobelEdgeStrategy':'NoneEnhancementStrategy'}</span></div>
+  <p class="fx" style="margin-top:14px;font-size:15px">${S.sobel?`Sobel measures how fast brightness changes. Pixel (100,100) sits in a flat band of sky, so it becomes <b class="m">${txt(b)}</b> (black). Band edges and mountain ridges turn cyan.`:`None does nothing, so pixel (100,100) stays <b class="m">${txt(b)}</b>.`}</p>
+  <p class="lbl fx" style="margin-top:12px">Same pointer is used for export: <code>exportStrategy_->exportImage()</code> writes PNG, BMP, PPM or ASCII.</p>`},
+ why:'Swapping algorithms needs no if/else in ImageDocument. A fifth enhancer is one new class plus one case in StrategyFactory.',px:3},
+{n:5,node:[5],pat:'Observer',col:'obs',title:'notifyObservers(DocumentEvent)',
+ what:'ImageDocument fills one event struct and loops over its observers. Each reacts in its own way, and none of them knows about the others.',
+ code:()=>`DocumentEvent e {\n  type = FilterAdded,\n  summary = "Added filter: Sepia",\n  pipelineDescription = "${S.two?'Sunset -> Sepia(80) -> Vignette(55)':'Sunset -> Sepia(80)'}",\n  renderTimeMs = 2.4,\n  processedImage = &cachedProcessed_ };\n\nfor (auto* o : observers_)\n  <span class="hl">o->onDocumentChanged(e);</span>`,
+ viz:()=>`<p class="lbl">3 observers react</p><div class="obsg"><div class="oc fx"><b>CanvasTexture</b><canvas id="oT" width="200" height="125"></canvas><small style="color:var(--mut)">copied to GPU texture</small></div><div class="oc fx"><b>Histogram</b><canvas id="oH" width="200" height="125"></canvas><small style="color:var(--mut)">256 RGB bins recounted</small></div><div class="oc fx"><b>ActivityLog</b><div class="log m" id="oL"></div></div></div>`,
+ why:'The core never calls DirectX or ImGui, so it compiles and is unit-tested without a window. Tests just attach a MockObserver.',px:3,run:observe},
+{n:6,node:[6],pat:'UI',col:'ui',title:'Next frame: StudioApp draws the results',
+ what:'16 ms later the render loop reads what the observers prepared: the texture in the viewport, the histogram curves on the right, and the newest log line.',
+ code:()=>`<span class="c">// StudioApp::renderFrame</span>\nImGui::Image(canvasObserver_.processedSRV(), size);\ndrawHistogram(histogramObserver_);\nfor (auto& e : logObserver_.entries()) drawLogRow(e);`,
+ viz:()=>`<p class="lbl">What you see</p><div class="app fx"><div class="tb"><i></i><i></i><i></i>&nbsp;PixelForge Studio</div><div class="bd"><div class="side"><div style="outline:2px solid var(--fac)">Sepia</div><div ${S.two?'style="outline:2px solid var(--dec)"':''}>Vignette</div><div>Grayscale</div><div>Pixelate</div><div ${S.sobel?'style="outline:2px solid var(--str)"':''}>Sobel</div></div><canvas id="aV" width="400" height="250"></canvas><canvas id="aH" width="200" height="250"></canvas></div><div class="m" style="font-size:12px;padding:6px 10px;border-top:2px solid var(--line)">11:27:10 · ADD · Added filter: Sepia · 2.4 ms</div></div>`,
+ why:'Every pattern did one job and handed off: Factory built, Decorator stacked, Strategy swapped, Observer broadcast. Nothing is duplicated.',px:3,run:frame}
+];
+
+/* --- runners --- */
+let tids=[];const later=(f,ms)=>tids.push(setTimeout(f,ms));
+function uturn(){const rows=[...document.querySelectorAll('.lnk')],ph=$('#ph');const n=rows.length;
+  rows.forEach(r=>{r.querySelector('.sw').style.background='transparent';r.querySelector('.rgb').style.opacity=0});
+  rows.forEach((r,i)=>later(()=>{rows.forEach(x=>x.classList.remove('go'));r.classList.add('go')},300+i*500));
+  const up=300+n*500;later(()=>ph.textContent='↑ BaseImageSource returns a copy. applyEffect() runs on the way up…',up-200);
+  for(let k=n-1;k>=0;k--){const r=rows[k];later(()=>{rows.forEach(x=>x.classList.remove('go'));r.classList.add('go');r.querySelector('.sw').style.background=r.querySelector('.sw').dataset.c;r.querySelector('.rgb').style.opacity=1;
+    if(k<n-1)paintP(stage(n-1-k));},up+(n-1-k)*700)}
+  later(()=>{ph.textContent='✓ cachedProcessed_ is ready. baseSource_ is untouched.';setPx(2)},up+n*700)}
+function hist(c,im){const g=c.getContext('2d'),w=c.width,h=c.height,d=im.data,B=[new Float32Array(64),new Float32Array(64),new Float32Array(64)];
+  for(let i=0;i<d.length;i+=4)for(let k=0;k<3;k++)B[k][d[i+k]>>2]++;const mx=Math.max(...B.map(b=>Math.max(...b)));
+  g.clearRect(0,0,w,h);['#d6304a','#2e9e5b','#2f6fd6'].forEach((c2,k)=>{g.strokeStyle=c2;g.lineWidth=2;g.beginPath();B[k].forEach((v,i)=>{const x=i/63*w,y=h-4-Math.sqrt(v/mx)*(h-10);i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke()})}
+function observe(){const im=stage(3),cards=[...document.querySelectorAll('.oc')];
+  later(()=>{cards[0].classList.add('ping');$('#oT').getContext('2d').drawImage(cP,0,0,200,125)},500);
+  later(()=>{cards[1].classList.add('ping');hist($('#oH'),im)},1000);
+  later(()=>{cards[2].classList.add('ping');$('#oL').innerHTML='<div style="color:var(--mut)">11:26:58 IMAGE Loaded sunset</div><div><b>11:27:10 ADD Added filter: Sepia 2.4 ms</b></div>'},1500)}
+function frame(){later(()=>{$('#aV').getContext('2d').drawImage(cP,0,0);hist($('#aH'),stage(3))},400)}
+
+/* --- render --- */
+function paintP(im){gP.putImageData(im,0,0)}
+function setPx(n){const b=at(BASE),p=at(stage(n));$('#sb').style.background=rgb(b);$('#vb').textContent=txt(b);$('#sp').style.background=rgb(p);$('#vp').textContent=txt(p);
+  $('#pxnote').textContent=n==0?'Nothing has changed yet: no filter has run.':n==2?'The decorators changed the copy. The original is untouched.':S.sobel?'After Sobel: flat sky has no edge, so this pixel goes black.':'Final value, ready to broadcast.'}
+const dots=$('#dots');dots.innerHTML=steps.slice(1).map(s=>`<button aria-label="Step ${s.n}">${s.n}</button>`).join('');
+[...dots.children].forEach((b,i)=>b.onclick=()=>go(i+1));
+const nodes=[...document.querySelectorAll('.node')],pkt=$('#pkt');
+function go(n){S.step=Math.max(1,Math.min(6,n));tids.forEach(clearTimeout);tids=[];const s=steps[S.step],col=css(P[s.col]);
+  [...dots.children].forEach((b,i)=>{const on=i+1==S.step;b.classList.toggle('on',on);b.style.background=on?col:''});
+  nodes.forEach((e,i)=>{const on=s.node.includes(i);e.classList.toggle('on',on);e.style.borderColor=on?col:'';e.classList.toggle('done',i<Math.min(...s.node))});
+  placePkt();pkt.style.background=col;
+  $('#insp').innerHTML=`<span class="tag" style="background:${col}">Step ${s.n} · ${s.pat}</span><h2>${s.title}</h2><p class="what">${s.what}</p><div class="cols"><pre class="code m">${s.code()}</pre><div class="viz">${s.viz()}</div></div><div class="why" style="border-color:${col}"><b>Why this pattern</b>${s.why}</div>`;
+  const fx=[...document.querySelectorAll('#insp .fx')];fx.forEach((e,i)=>later(()=>e.classList.add('in'),150+i*220));
+  const p0=s.n==3?0:s.px;paintP(stage(p0));setPx(p0);if(s.run)s.run();
+  if(S.playing){clearTimeout(S.timer);S.timer=setTimeout(()=>{if(S.step<6)go(S.step+1);else stop()},s.run?8000:7000)}}
+function placePkt(){const s=steps[S.step],tgt=nodes[s.node[s.node.length-1]];pkt.style.top=(tgt.offsetTop+tgt.offsetHeight/2-9)+'px';pkt.style.left=(tgt.offsetLeft-9)+'px'}
+function stop(){S.playing=false;clearTimeout(S.timer);$('#play').textContent='▶ Play'}
+$('#play').onclick=()=>{if(S.playing){stop();return}S.playing=true;$('#play').textContent='❚❚ Pause';go(S.step==6?1:S.step)};
+$('#next').onclick=()=>go(S.step+1);$('#prev').onclick=()=>go(S.step-1);
+document.addEventListener('keydown',e=>{if(e.key=='ArrowRight')go(S.step+1);if(e.key=='ArrowLeft')go(S.step-1)});
+const tog=(a,b,key,val)=>{$(a).classList.toggle('on',!val);$(b).classList.toggle('on',val);S[key]=val;go(S.step)};
+$('#f1').onclick=()=>tog('#f1','#f2','two',false);$('#f2').onclick=()=>tog('#f1','#f2','two',true);
+$('#e0').onclick=()=>tog('#e0','#e1','sobel',false);$('#e1').onclick=()=>tog('#e0','#e1','sobel',true);
+addEventListener('resize',placePkt);
+go(1);
+}
+</script>
+</body></html>
